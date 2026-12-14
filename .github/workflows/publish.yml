@@ -34,6 +34,13 @@ jobs:
           #   //registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}
           # 而走 Trusted Publishing（OIDC）时这个变量根本不存在 —— npm 会拿空 token 去认证然后失败。
 
+      # 离线冒烟 test/rss-fallback.smoke.mjs 会导入 lib/index.js，后者在模块顶层
+      # import @deepseek-ai/schemastery。CI 不跑 npm ci（插件无运行时依赖），
+      # 这里单独补上这一个包（版本满足 peerDependencies >=3.18.1），否则该步骤
+      # 会因 ERR_MODULE_NOT_FOUND 失败（v0.1.1 的发布 CI 就卡在这里）。
+      - name: 安装测试依赖（@deepseek-ai/schemastery）
+        run: npm install --no-save --no-package-lock @deepseek-ai/schemastery@^3.18.1
+
       # 版本一致性：tag 必须与 package.json 完全一致。
       # npm 上的版本不能删除、只能废弃，发错代价很大，所以宁可在这里就失败。
       - name: 校验 tag 与 package.json 版本一致
