@@ -23,8 +23,8 @@ DeepSeek Harness 插件：在会话头部显示 **DeepSeek 官方服务状态**�
 
 ## 安装
 
-**前置要求**：DSH Desktop / CLI 内核 **`>=0.2.0-rc.1 <0.3.0-0`**（见 `package.json` 的
-`engines.dsh`）。旧内核（0.1.x）不适用。
+**前置要求**：DSH Desktop / CLI 内核 **`>=0.2.0-rc.1 <0.4.0-0`**（见 `package.json` 的
+`engines.dsh`；已在 0.3.0-rc.2 实测通过）。旧内核（0.1.x）不适用。
 
 ```powershell
 # 从 npm 安装（推荐）
@@ -195,6 +195,12 @@ profile `node_modules` 的 junction）。从 npm 安装的插件不受影响。
 相关的默认值时，**记得同步更新本文件的参数表**（这张表就是 npm 页面上显示的内容）。
 
 ## 更新记录
+
+### 0.1.2
+
+- **适配 DSH 0.3.0-rc.2**：`engines.dsh` 放宽为 `>=0.2.0-rc.1 <0.4.0-0`（原 `<0.3.0-0` 会被 0.3.x 的插件兼容性预检整条禁用）
+- 隔离 0.3.0-rc.2 实测通过：插件详情页、配置卡片、宿主同源路由 `/deepseek-official-status/current`、会话头部状态灯
+- 未改动运行时代码（`lib/*`）
 
 ### 0.1.1
 
